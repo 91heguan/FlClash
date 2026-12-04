@@ -366,13 +366,13 @@ _ThemeProps _$ThemePropsFromJson(Map<String, dynamic> json) => _ThemeProps(
       defaultPrimaryColors,
   themeMode:
       $enumDecodeNullable(_$ThemeModeEnumMap, json['themeMode']) ??
-      ThemeMode.system,
+      ThemeMode.light,
   colorStyle:
       $enumDecodeNullable(
         _$ColorStyleEnumMap,
         _readColorStyle(json, 'colorStyle'),
       ) ??
-      ColorStyle.vivid,
+      ColorStyle.tinted,
   pureBlack: json['pureBlack'] as bool? ?? false,
   sidebarBlur: json['sidebarBlur'] as bool? ?? false,
   liquidGlass:
@@ -380,9 +380,9 @@ _ThemeProps _$ThemePropsFromJson(Map<String, dynamic> json) => _ThemeProps(
         _$LiquidGlassModeEnumMap,
         _readLiquidGlass(json, 'liquidGlass'),
       ) ??
-      LiquidGlassMode.none,
+      LiquidGlassMode.ultra,
   textScale: json['textScale'] == null
-      ? const TextScale()
+      ? const TextScale(enable: true, scale: 0.8)
       : TextScale.fromJson(json['textScale'] as Map<String, dynamic>),
   fontFamily: json['systemFontFamily'] as String?,
 );
