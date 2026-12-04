@@ -32,13 +32,9 @@ jobs:
     - name: Install dependencies
       run: flutter pub get
     - name: Setup NDK
-      run: 'echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "ndk;28.2.13676358" > /dev/null
-
-        ls -d $ANDROID_HOME/ndk/*
-
-        ls $ANDROID_HOME/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib*/libclang* 2>/dev/null | head -3
-
-        echo "NDK_ROOT=$ANDROID_HOME/ndk/28.2.13676358" >> $GITHUB_ENV'
+      run: "echo \"y\" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install \"ndk;28.2.13676358\" > /dev/null\nls -d $ANDROID_HOME/ndk/*\n# 只保留 28.2，让 Flutter/Gradle 只能用这个\nfor d in $ANDROID_HOME/ndk/*;\
+        \ do\n  [ \"$(basename $d)\" = \"28.2.13676358\" ] || sudo rm -rf \"$d\"\ndone\nls -d $ANDROID_HOME/ndk/*\nls $ANDROID_HOME/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib*/libclang*\
+        \ | head -2\necho \"ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358\" >> $GITHUB_ENV\necho \"ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/28.2.13676358\" >> $GITHUB_ENV"
     - name: Setup Java
       uses: actions/setup-java@v4
       with:
@@ -48,9 +44,6 @@ jobs:
       uses: gradle/actions/setup-gradle@v4
     - name: Build APK
       run: flutter build apk --release --target-platform android-arm64
-      env:
-        ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/28.2.13676358
-        ANDROID_NDK_ROOT: ${{ env.ANDROID_HOME }}/ndk/28.2.13676358
     - name: Upload
       uses: actions/upload-artifact@v4
       with:
