@@ -1,0 +1,51 @@
+name: build-android
+'on':
+  workflow_dispatch: null
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  IS_STABLE: 'true'
+  BRANCH_CACHE: 'false'
+  FLUTTER_VERSION: 3.50.1
+  GO_VERSION: 1.27.1
+  NDK_VERSION: r28c
+jobs:
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        submodules: true
+    - name: Setup Go
+      uses: actions/setup-go@v5
+      with:
+        go-version: ${{ env.GO_VERSION }}
+    - name: Setup Rust cache
+      uses: Swatinem/rust-cache@v2
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: ${{ env.FLUTTER_VERSION }}
+        channel: stable
+    - name: Install dependencies
+      run: flutter pub get
+    - name: Setup NDK
+      run: echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "ndk;$NDK_VERSION"
+    - name: Setup Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '17'
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@v4
+    - name: Build APK
+      run: flutter build apk --release --target-platform android-arm64
+    - name: Upload
+      uses: actions/upload-artifact@v4
+      with:
+        name: artifact-android
+        path: build/app/outputs/flutter-apk/*.apk
