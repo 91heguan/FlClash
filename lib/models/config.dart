@@ -113,7 +113,14 @@ const defaultNetworkProps = NetworkProps();
 const defaultProxiesStyleProps = ProxiesStyleProps();
 const defaultWindowProps = WindowProps();
 const defaultAccessControlProps = AccessControlProps();
-const defaultThemeProps = ThemeProps(primaryColor: defaultPrimaryColor);
+const defaultThemeProps = ThemeProps(
+  primaryColor: defaultPrimaryColor,
+  themeMode: ThemeMode.light,
+  colorStyle: ColorStyle.tinted,
+  liquidGlass: LiquidGlassMode.ultra,
+  textScale: TextScale(enable: true, scale: 0.8),
+  fontFamily: 'Casual',
+);
 
 HotKeyAction _defaultHotKeyAction(HotAction action, PhysicalKeyboardKey key) {
   return HotKeyAction(
