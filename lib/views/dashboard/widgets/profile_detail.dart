@@ -8,7 +8,6 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/views/profiles/preview.dart';
 import 'package:fl_clash/views/profiles/profiles.dart';
 import 'package:fl_clash/views/proxies/providers.dart';
 import 'package:fl_clash/widgets/widgets.dart';
@@ -149,12 +148,6 @@ class ProfileDetailSheet extends ConsumerStatefulWidget {
 
 class _ProfileDetailSheetState extends ConsumerState<ProfileDetailSheet>
     with ConfigCountsWatch<ProfileDetailSheet> {
-  void _handlePreview(Profile profile) {
-    unawaited(
-      pushNestedPage<void>(context, PreviewProfileView(profile: profile)),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     watchConfigCounts();
@@ -183,11 +176,6 @@ class _ProfileDetailSheetState extends ConsumerState<ProfileDetailSheet>
             isLoading: isUpdating,
             onPressed: () => syncProfile(ref, profile),
           ),
-        IconButtonData(
-          glyph: AppGlyphs.eye,
-          tooltip: appLocalizations.runtimeConfig,
-          onPressed: () => _handlePreview(profile),
-        ),
       ],
       body: CustomScrollView(
         slivers: [
