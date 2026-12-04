@@ -501,16 +501,16 @@ abstract class ThemeProps with _$ThemeProps {
   const factory ThemeProps({
     int? primaryColor,
     @Default(defaultPrimaryColors) List<int> primaryColors,
-    @Default(ThemeMode.system) ThemeMode themeMode,
-    @Default(ColorStyle.vivid)
+    @Default(ThemeMode.light) ThemeMode themeMode,
+    @Default(ColorStyle.tinted)
     @JsonKey(readValue: _readColorStyle)
     ColorStyle colorStyle,
     @Default(false) bool pureBlack,
     @Default(false) bool sidebarBlur,
-    @Default(LiquidGlassMode.none)
+    @Default(LiquidGlassMode.ultra)
     @JsonKey(readValue: _readLiquidGlass)
     LiquidGlassMode liquidGlass,
-    @Default(TextScale()) TextScale textScale,
+    @Default(TextScale(enable: true, scale: 0.8)) TextScale textScale,
     // `fontFamily` held the names of a removed enum, which old configs may
     // still carry.
     @JsonKey(name: 'systemFontFamily') String? fontFamily,
